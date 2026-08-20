@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>BlogHub</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Share Your Stories</h1>
+        <p>Write, publish and discover amazing blogs with BlogHub.</p>
+        <a href="create-blog.html" class="btn">Create Blog</a>
+    </div>
+</section>
+
+<section class="blogs">
+    <h2>Latest Blogs</h2>
+
+    <div class="blog-container">
+
+        <div class="blog-card">
+            <h3>Learn Web Development</h3>
+            <p>
+                Start your journey with HTML, CSS and JavaScript
+                and become a web developer.
+            </p>
+            <button onclick="readBlog('Learn Web Development')">
+                Read More
+            </button>
+        </div>
+
+        <div class="blog-card">
+            <h3>Why JavaScript?</h3>
+            <p>
+                JavaScript makes websites interactive and powerful.
+                Learn its fundamentals step by step.
+            </p>
+            <button onclick="readBlog('Why JavaScript?')">
+                Read More
+            </button>
+        </div>
+
+        <div class="blog-card">
+            <h3>Career in Technology</h3>
+            <p>
+                Explore different career opportunities in the
+                software development industry.
+            </p>
+            <button onclick="readBlog('Career in Technology')">
+                Read More
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 BlogHub. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

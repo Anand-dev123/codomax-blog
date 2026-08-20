@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub - Create Blog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>BlogHub</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <form id="blogForm">
+
+        <h2>Create New Blog</h2>
+
+        <input type="text"
+               id="blogTitle"
+               placeholder="Blog Title"
+               required>
+
+        <input type="text"
+               id="author"
+               placeholder="Author Name"
+               required>
+
+        <textarea id="blogContent"
+                  placeholder="Write your blog here..."
+                  rows="8"
+                  required></textarea>
+
+        <button type="submit" class="btn">
+            Publish Blog
+        </button>
+
+    </form>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
