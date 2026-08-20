@@ -12,9 +12,15 @@ const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
 
-    registerForm.addEventListener("submit", function(event) {
+    registerForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
+
+        const name =
+            document.getElementById("name").value;
+
+        const email =
+            document.getElementById("email").value;
 
         const password =
             document.getElementById("password").value;
@@ -27,9 +33,42 @@ if (registerForm) {
             return;
         }
 
-        alert("Registration successful!");
+        try {
 
-        window.location.href = "login.html";
+            const response = await fetch(
+                "http://localhost:5000/api/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert(data.message);
+
+                window.location.href = "login.html";
+
+            } else {
+
+                alert(data.message);
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to connect to server!");
+        }
     });
 }
 
@@ -40,13 +79,51 @@ const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
 
-    loginForm.addEventListener("submit", function(event) {
+    loginForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
-        alert("Login successful!");
+        const email =
+            document.getElementById("loginEmail").value;
 
-        window.location.href = "dashboard.html";
+        const password =
+            document.getElementById("loginPassword").value;
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert(data.message);
+
+                window.location.href = "dashboard.html";
+
+            } else {
+
+                alert(data.message);
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to connect to server!");
+        }
     });
 }
 
@@ -57,16 +134,51 @@ const blogForm = document.getElementById("blogForm");
 
 if (blogForm) {
 
-    blogForm.addEventListener("submit", function(event) {
+    blogForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
         const title =
             document.getElementById("blogTitle").value;
 
-        alert("Blog '" + title + "' published successfully!");
+        const content =
+            document.getElementById("blogContent").value;
 
-        window.location.href = "dashboard.html";
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/blogs",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        title: title,
+                        content: content
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert(data.message);
+                return;
+            }
+
+            alert(data.message);
+
+            window.location.href = "dashboard.html";
+
+        } catch (error) {
+
+            alert("Server connection failed!");
+
+            console.error(error);
+        }
     });
 }
 
