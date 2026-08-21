@@ -92,7 +92,15 @@ async function loadBlogs() {
                 Read More
                 </a>
 
-                <hr>
+                <button class="btn" onclick="editBlog('${blog._id}')">
+                Edit
+                </button>
+
+                <button class="btn" onclick="deleteBlog('${blog._id}')">
+                Delete
+                </button>
+
+                 <hr>
             `;
 
             blogList.appendChild(blogCard);

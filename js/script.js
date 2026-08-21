@@ -194,3 +194,88 @@ function logout() {
 
     window.location.href = "index.html";
 }
+// Edit Blog
+async function editBlog(id) {
+
+    const title = prompt("Enter new blog title:");
+    if (title === null) return;
+
+    const author = prompt("Enter author name:");
+    if (author === null) return;
+
+    const content = prompt("Enter new blog content:");
+    if (content === null) return;
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/blogs/" + id,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: title,
+                    author: author,
+                    content: content
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        alert("Blog updated successfully!");
+
+        location.reload();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to update blog!");
+    }
+}
+// Delete Blog
+async function deleteBlog(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this blog?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/blogs/" + id,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        alert("Blog deleted successfully!");
+
+        location.reload();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to delete blog!");
+    }
+}

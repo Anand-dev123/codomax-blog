@@ -200,6 +200,66 @@ app.get("/api/blogs/:id", async (req, res) => {
         });
     }
 });
+// Update Blog API
+app.put("/api/blogs/:id", async (req, res) => {
+    try {
+        const { title, author, content } = req.body;
+
+        const blog = await Blog.findByIdAndUpdate(
+            req.params.id,
+            {
+                title,
+                author,
+                content
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!blog) {
+            return res.status(404).json({
+                message: "Blog not found"
+            });
+        }
+
+        res.json({
+            message: "Blog updated successfully!",
+            blog: blog
+        });
+
+    } catch (error) {
+        console.log("Blog update error:", error);
+
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+});
+// Delete Blog API
+app.delete("/api/blogs/:id", async (req, res) => {
+    try {
+        const blog = await Blog.findByIdAndDelete(req.params.id);
+
+        if (!blog) {
+            return res.status(404).json({
+                message: "Blog not found"
+            });
+        }
+
+        res.json({
+            message: "Blog deleted successfully!"
+        });
+
+    } catch (error) {
+        console.log("Blog deletion error:", error);
+
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+});
 app.get("/api/blogs/title/:title", async (req, res) => {
 
     try {
