@@ -36,7 +36,7 @@ if (registerForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/register",
+                "https://bloghub-y9ji.onrender.com/api/register",
                 {
                     method: "POST",
                     headers: {
@@ -92,7 +92,7 @@ if (loginForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/login",
+                "https://bloghub-y9ji.onrender.com/api/login",
                 {
                     method: "POST",
                     headers: {
@@ -130,7 +130,7 @@ if (loginForm) {
 }
 
 
-// Create Blog
+
 
 // Create Blog
 
@@ -162,7 +162,7 @@ if (blogForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/blogs",
+                "https://bloghub-y9ji.onrender.com/api/blogs",
                 {
                     method: "POST",
 
@@ -197,7 +197,7 @@ if (blogForm) {
             alert("Server connection failed!");
         }
     });
-}S
+}
 
 // Logout
 
@@ -222,7 +222,7 @@ async function editBlog(id) {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/blogs/" + id,
+            "https://bloghub-y9ji.onrender.com/api/blogs/" + id,
             {
                 method: "PUT",
                 headers: {
@@ -268,7 +268,7 @@ async function deleteBlog(id) {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/blogs/" + id,
+            "https://bloghub-y9ji.onrender.com/api/blogs/" + id,
             {
                 method: "DELETE"
             }
