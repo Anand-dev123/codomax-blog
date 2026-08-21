@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BlogHub - Dashboard</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 <nav>
@@ -23,17 +26,91 @@
     <h1>Welcome to Your Dashboard</h1>
 
     <div class="dashboard-box">
+
         <h2>My Blogs</h2>
 
-        <p>You haven't created any blogs yet.</p>
+        <!-- Blogs will appear here -->
+        <div id="blogList">
+            <p>Loading blogs...</p>
+        </div>
+
+        <br>
 
         <a href="create-blog.html" class="btn">
-            Create Your First Blog
+            Create New Blog
         </a>
+
     </div>
 
 </section>
 
 <script src="js/script.js"></script>
+
+<script>
+
+async function loadBlogs() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/blogs"
+        );
+
+        const blogs = await response.json();
+
+        const blogList =
+            document.getElementById("blogList");
+
+        if (blogs.length === 0) {
+
+            blogList.innerHTML =
+                "<p>You haven't created any blogs yet.</p>";
+
+            return;
+        }
+
+        blogList.innerHTML = "";
+
+        blogs.forEach(blog => {
+
+            const blogCard =
+                document.createElement("div");
+
+            blogCard.className = "blog-card";
+
+            blogCard.innerHTML = `
+                <h3>${blog.title}</h3>
+
+                <p>
+                    <strong>Author:</strong>
+                    ${blog.author || "Unknown"}
+                </p>
+
+                <p>${blog.content}</p>
+
+                <a href="blog-details.html?id=${blog._id}" class="btn">
+                Read More
+                </a>
+
+                <hr>
+            `;
+
+            blogList.appendChild(blogCard);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("blogList").innerHTML =
+            "<p>Unable to load blogs.</p>";
+    }
+}
+
+loadBlogs();
+
+</script>
+
 </body>
 </html>

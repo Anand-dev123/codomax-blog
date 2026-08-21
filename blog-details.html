@@ -42,6 +42,64 @@
 </section>
 
 <script src="js/script.js"></script>
+<script>
+
+async function loadBlog() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const blogId = params.get("id");
+    const blogTitle = params.get("title");
+
+    try {
+
+        let url;
+
+        if (blogId) {
+            // Dashboard se blog open hua
+            url = "http://localhost:5000/api/blogs/" + blogId;
+        } 
+        else if (blogTitle) {
+            // Home page se blog open hua
+            url = "http://localhost:5000/api/blogs/title/" +
+                  encodeURIComponent(blogTitle);
+        }
+        else {
+            throw new Error("Blog information missing");
+        }
+
+        const response = await fetch(url);
+
+        const blog = await response.json();
+
+        if (!response.ok) {
+            throw new Error(blog.message);
+        }
+
+        document.getElementById("blogTitle").textContent =
+            blog.title;
+
+        document.querySelector(".blog-author").textContent =
+            "Published by " + (blog.author || "BlogHub");
+
+        document.getElementById("blogContent").textContent =
+            blog.content;
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("blogTitle").textContent =
+            "Blog not found";
+
+        document.getElementById("blogContent").textContent =
+            "Unable to load this blog.";
+    }
+}
+
+loadBlog();
+
+</script>
 
 </body>
 </html>

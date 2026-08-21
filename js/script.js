@@ -140,6 +140,8 @@ if (blogForm) {
 
         const title =
             document.getElementById("blogTitle").value;
+        const author =
+            document.getElementById("author").value;    
 
         const content =
             document.getElementById("blogContent").value;
@@ -157,6 +159,7 @@ if (blogForm) {
 
                     body: JSON.stringify({
                         title: title,
+                        author:author,
                         content: content
                     })
                 }
