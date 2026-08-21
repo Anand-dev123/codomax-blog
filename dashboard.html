@@ -53,9 +53,13 @@ async function loadBlogs() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/blogs"
+        "http://localhost:5000/api/blogs",
+            {
+               headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+               } 
+            }
         );
-
         const blogs = await response.json();
 
         const blogList =

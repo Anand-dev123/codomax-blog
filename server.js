@@ -5,6 +5,7 @@ const cors = require("cors");
 
 const app = express();
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 const userSchema = new mongoose.Schema({
     name: String,
@@ -27,6 +28,11 @@ const blogSchema = new mongoose.Schema({
     },
     content: {
         type: String,
+        required: true
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
         required: true
     },
     createdAt: {
@@ -112,8 +118,20 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
+        const token = jwt.sign(
+            {
+                userId: user._id,
+                email: user.email
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            }
+        );
+
         res.json({
             message: "Login successful!",
+            token: token,
             user: {
                 name: user.name,
                 email: user.email
@@ -128,29 +146,63 @@ app.post("/api/login", async (req, res) => {
         });
     }
 });
-// Create Blog API
+// JWT Authentication Middleware
+
+function authenticateToken(req, res, next) {
+
+    const authHeader = req.headers["authorization"];
+
+    const token = authHeader && authHeader.split(" ")[1];
+
+    if (!token) {
+        return res.status(401).json({
+            message: "Access denied. Please login first."
+        });
+    }
+
+    jwt.verify(
+        token,
+        process.env.JWT_SECRET,
+        (error, user) => {
+
+            if (error) {
+                return res.status(403).json({
+                    message: "Invalid or expired token."
+                });
+            }
+
+            req.user = user;
+
+            next();
+        }
+    );
+}
 // Create Blog API
 
-app.post("/api/blogs", async (req, res) => {
+// Create Blog API
+app.post("/api/blogs", authenticateToken, async (req, res) => {
     try {
-        const { title,author, content } = req.body;
+
+        const { title, author, content } = req.body;
 
         if (!title || !author || !content) {
             return res.status(400).json({
-                message: "Title,author and content are required"
+                message: "Title, author and content are required"
             });
         }
 
         const blog = new Blog({
             title,
             author,
-            content
+            content,
+            userId: req.user.userId
         });
 
         await blog.save();
 
         console.log("New Blog Created:");
         console.log("Title:", title);
+        console.log("Author:", author);
 
         res.json({
             message: "Blog published successfully!",
@@ -158,6 +210,7 @@ app.post("/api/blogs", async (req, res) => {
         });
 
     } catch (error) {
+
         console.log("Blog creation error:", error);
 
         res.status(500).json({
@@ -166,14 +219,42 @@ app.post("/api/blogs", async (req, res) => {
     }
 });
 // Get all blogs API
-app.get("/api/blogs", async (req, res) => {
+app.get("/api/blogs", authenticateToken, async (req, res) => {
     try {
-        const blogs = await Blog.find().sort({ createdAt: -1 });
+        const blogs = await Blog.find({
+            userId: req.user.userId
+        }).sort({ createdAt: -1 });
 
         res.json(blogs);
 
     } catch (error) {
         console.log(error);
+
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+});
+// Get blog by title
+app.get("/api/blogs/title/:title", async (req, res) => {
+
+    try {
+
+        const blog = await Blog.findOne({
+            title: req.params.title
+        });
+
+        if (!blog) {
+            return res.status(404).json({
+                message: "Blog not found"
+            });
+        }
+
+        res.json(blog);
+
+    } catch (error) {
+
+        console.error(error);
 
         res.status(500).json({
             message: "Server error"

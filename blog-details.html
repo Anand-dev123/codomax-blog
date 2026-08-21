@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BlogHub - Blog Details</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -29,9 +31,7 @@
 
     <div class="blog-content">
         <p id="blogContent">
-            Welcome to BlogHub. This is a detailed blog article
-            where you can read useful information and learn
-            new concepts.
+            Loading blog...
         </p>
     </div>
 
@@ -42,48 +42,87 @@
 </section>
 
 <script src="js/script.js"></script>
+
 <script>
 
 async function loadBlog() {
 
-    const params = new URLSearchParams(window.location.search);
+    const params =
+        new URLSearchParams(window.location.search);
 
     const blogId = params.get("id");
     const blogTitle = params.get("title");
 
+    // Static Home page blogs
+    const staticBlogs = {
+
+        "Learn Web Development": {
+            title: "Learn Web Development",
+            author: "BlogHub",
+            content:
+                "Start your journey with HTML, CSS and JavaScript and become a web developer."
+        },
+
+        "Why JavaScript?": {
+            title: "Why JavaScript?",
+            author: "BlogHub",
+            content:
+                "JavaScript makes websites interactive and powerful. Learn its fundamentals step by step."
+        },
+
+        "Career in Technology": {
+            title: "Career in Technology",
+            author: "BlogHub",
+            content:
+                "Explore different career opportunities in the software development industry."
+        }
+    };
+
     try {
 
-        let url;
-
+        // Dashboard blog → MongoDB
         if (blogId) {
-            // Dashboard se blog open hua
-            url = "http://localhost:5000/api/blogs/" + blogId;
-        } 
-        else if (blogTitle) {
-            // Home page se blog open hua
-            url = "http://localhost:5000/api/blogs/title/" +
-                  encodeURIComponent(blogTitle);
+
+            const response = await fetch(
+                "http://localhost:5000/api/blogs/" + blogId
+            );
+
+            const blog = await response.json();
+
+            if (!response.ok) {
+                throw new Error(blog.message);
+            }
+
+            document.getElementById("blogTitle").textContent =
+                blog.title;
+
+            document.querySelector(".blog-author").textContent =
+                "Published by " + (blog.author || "BlogHub");
+
+            document.getElementById("blogContent").textContent =
+                blog.content;
+
+            return;
         }
-        else {
-            throw new Error("Blog information missing");
+
+        // Home page → Static blog
+        if (blogTitle && staticBlogs[blogTitle]) {
+
+            const blog = staticBlogs[blogTitle];
+
+            document.getElementById("blogTitle").textContent =
+                blog.title;
+
+            document.querySelector(".blog-author").textContent =
+                "Published by " + blog.author;
+
+            document.getElementById("blogContent").textContent =
+                blog.content;
+
+            return;
         }
 
-        const response = await fetch(url);
-
-        const blog = await response.json();
-
-        if (!response.ok) {
-            throw new Error(blog.message);
-        }
-
-        document.getElementById("blogTitle").textContent =
-            blog.title;
-
-        document.querySelector(".blog-author").textContent =
-            "Published by " + (blog.author || "BlogHub");
-
-        document.getElementById("blogContent").textContent =
-            blog.content;
+        throw new Error("Blog information missing");
 
     } catch (error) {
 

@@ -109,12 +109,14 @@ if (loginForm) {
 
             if (response.ok) {
 
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("user", JSON.stringify(data.user));
+
                 alert(data.message);
 
                 window.location.href = "dashboard.html";
 
             } else {
-
                 alert(data.message);
             }
 
@@ -130,6 +132,8 @@ if (loginForm) {
 
 // Create Blog
 
+// Create Blog
+
 const blogForm = document.getElementById("blogForm");
 
 if (blogForm) {
@@ -138,10 +142,19 @@ if (blogForm) {
 
         event.preventDefault();
 
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Please login first!");
+            window.location.href = "login.html";
+            return;
+        }
+
         const title =
             document.getElementById("blogTitle").value;
+
         const author =
-            document.getElementById("author").value;    
+            document.getElementById("author").value;
 
         const content =
             document.getElementById("blogContent").value;
@@ -154,12 +167,13 @@ if (blogForm) {
                     method: "POST",
 
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
                     },
 
                     body: JSON.stringify({
                         title: title,
-                        author:author,
+                        author: author,
                         content: content
                     })
                 }
@@ -178,13 +192,12 @@ if (blogForm) {
 
         } catch (error) {
 
-            alert("Server connection failed!");
-
             console.error(error);
+
+            alert("Server connection failed!");
         }
     });
-}
-
+}S
 
 // Logout
 
