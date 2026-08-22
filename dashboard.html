@@ -45,9 +45,14 @@
 </section>
 
 <script src="js/script.js"></script>
-
 <script>
 
+// Check login
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
 async function loadBlogs() {
 
     try {

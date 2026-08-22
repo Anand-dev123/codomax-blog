@@ -72,5 +72,25 @@
 </footer>
 
 <script src="js/script.js"></script>
+<script>
+
+const token = localStorage.getItem("token");
+
+if (token) {
+
+    const navLinks = document.querySelector(".nav-links");
+
+    if (navLinks) {
+
+        navLinks.innerHTML = `
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">My Dashboard</a>
+            <a href="create-blog.html">Create Blog</a>
+            <button onclick="logout()">Logout</button>
+        `;
+    }
+}
+
+</script>
 </body>
 </html>
